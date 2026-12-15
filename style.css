@@ -1,0 +1,33 @@
+:root {
+    --background: #38bdf8;
+    --card-background: #f8fafc;
+}
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+body {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    background-color: var(--background);
+}
+.container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    background-color: var(--card-background);
+    padding: 2rem;
+    border-radius: 20px;
+    max-width: 600px;
+
+}
+.weather-section img {
+    width: 200px;
+}
+.footer-section img {
+    width: 50px;
+}
