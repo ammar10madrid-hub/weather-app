@@ -5,8 +5,14 @@ const tempurator = document.getElementById('tempurator');
 const cityElement = document.getElementById('city');
 const humidity = document.getElementById('humidity');
 const wind = document.getElementById('wind');
+let defaultCity = 'Constantine';
 
 searchBtn.addEventListener('click', search);
+searchField.addEventListener('keydown', function(event) {
+    if (event.key === "Enter") {
+        getWeatherByCity(searchField.value);
+    }
+})
 
 async function getWeatherByCity(city) {
     const geoUrl = 'https://geocoding-api.open-meteo.com/v1/search?name='+ city +'&count=10&language=en&format=json';
@@ -31,6 +37,7 @@ function showWeather(weather, cityname) {
     tempurator.textContent = weather.current.temperature_2m + '°C';
     humidity.textContent = weather.current.relative_humidity_2m + '%';
     wind.textContent = weather.current.wind_speed_10m + 'Km/h';
+    image.src = getIcon(weather.current.weather_code);
 
 
 }
@@ -40,6 +47,13 @@ function search() {
     getWeatherByCity(cityName)
 }
 function getIcon (code) {
-    if (code === 0)
+    if (code === 0) return "images/clear-day.svg";
+    if (code <= 3) return "images/cloudy.svg"; 
+    if (code  === 45 || code === 48) return "images/fog.svg";
+    if ((code >= 71 && code <= 77) || code === 85 || code === 86) return "images/snow.svg";
+    if (code >= 51 && code <= 82) return "images/rain.svg";
+    if (code >= 95) return "images/thunderstorms-rain.svg";
+    return "images/cloudy.svg";
 }
-getWeatherByCity('constantine')
+getWeatherByCity(defaultCity);
+
